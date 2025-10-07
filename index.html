@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelscape - Your Adventure Awaits</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Teko:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">Travelscape</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+            </label>
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-button">Book Now</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Escape.</h1>
+                <p class="hero-subtitle">Embark on journeys to the world's most breathtaking destinations. Your story awaits.</p>
+                <a href="#destinations" class="cta-button">Explore Destinations</a>
+            </div>
+        </section>
+
+        <section id="destinations" class="destinations-section">
+            <div class="destinations-container">
+                <h2 class="section-title">Featured Destinations</h2>
+                <div class="destinations-grid">
+                    <div class="card paris">
+                        <div class="card-content">
+                            <h3 class="card-title">Paris</h3>
+                            <p class="card-description">The City of Light, a symphony of culture, art, and romance.</p>
+                            <button class="card-button">Discover</button>
+                        </div>
+                    </div>
+                    <div class="card tokyo">
+                        <div class="card-content">
+                            <h3 class="card-title">Tokyo</h3>
+                            <p class="card-description">A dazzling metropolis where ancient tradition meets hyper-modernity.</p>
+                            <button class="card-button">Explore</button>
+                        </div>
+                    </div>
+                    <div class="card santorini">
+                        <div class="card-content">
+                            <h3 class="card-title">Santorini</h3>
+                            <p class="card-description">Iconic sunsets over the Aegean Sea from whitewashed clifftop villages.</p>
+                            <button class="card-button">Experience</button>
+                        </div>
+                    </div>
+                    <div class="card bali">
+                        <div class="card-content">
+                            <h3 class="card-title">Bali</h3>
+                            <p class="card-description">An island sanctuary of lush landscapes, spiritual retreats, and vibrant culture.</p>
+                            <button class="card-button">Unwind</button>
+                        </div>
+                    </div>
+                    <div class="card kyoto">
+                        <div class="card-content">
+                            <h3 class="card-title">Kyoto</h3>
+                            <p class="card-description">The cultural heart of Japan, with serene temples, sublime gardens, and traditional geishas.</p>
+                            <button class="card-button">Immerse</button>
+                        </div>
+                    </div>
+                    <div class="card rome">
+                        <div class="card-content">
+                            <h3 class="card-title">Rome</h3>
+                            <p class="card-description">The Eternal City, where ancient history and vibrant street life collide.</p>
+                            <button class="card-button">Witness</button>
+                        </div>
+                    </div>
+                    <div class="card cairo">
+                        <div class="card-content">
+                            <h3 class="card-title">Cairo</h3>
+                            <p class="card-description">A bustling metropolis on the Nile, home to ancient wonders and vibrant markets.</p>
+                            <button class="card-button">Journey</button>
+                        </div>
+                    </div>
+                    <div class="card rio">
+                        <div class="card-content">
+                            <h3 class="card-title">Rio de Janeiro</h3>
+                            <p class="card-description">A city of stunning natural beauty, samba-fueled nightlife, and iconic landmarks.</p>
+                            <button class="card-button">Celebrate</button>
+                        </div>
+                    </div>
+                    <div class="card machu-picchu">
+                        <div class="card-content">
+                            <h3 class="card-title">Machu Picchu</h3>
+                            <p class="card-description">The lost city of the Incas, nestled high in the Andes Mountains.</p>
+                            <button class="card-button">Ascend</button>
+                        </div>
+                    </div>
+                    <div class="card new-york">
+                        <div class="card-content">
+                            <h3 class="card-title">New York</h3>
+                            <p class="card-description">The city that never sleeps, a global hub of culture, finance, and energy.</p>
+                            <button class="card-button">Experience</button>
+                        </div>
+                    </div>
+                    <div class="card sydney">
+                        <div class="card-content">
+                            <h3 class="card-title">Sydney</h3>
+                            <p class="card-description">A vibrant city with a stunning harbor, iconic opera house, and beautiful beaches.</p>
+                            <button class="card-button">Explore</button>
+                        </div>
+                    </div>
+                    <div class="card dubai">
+                        <div class="card-content">
+                            <h3 class="card-title">Dubai</h3>
+                            <p class="card-description">A futuristic city of architectural wonders, luxury shopping, and desert adventures.</p>
+                            <button class="card-button">Discover</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing-section">
+            <div class="pricing-container">
+                <h2 class="section-title">Our Pricing Plans</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3 class="pricing-title">Basic</h3>
+                        <p class="pricing-price">$299</p>
+                        <ul class="pricing-features">
+                            <li>3 Destinations</li>
+                            <li>Flight Booking</li>
+                            <li>Hotel Reservations</li>
+                            <li>24/7 Support</li>
+                        </ul>
+                        <button class="pricing-button">Choose Plan</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3 class="pricing-title">Standard</h3>
+                        <p class="pricing-price">$499</p>
+                        <ul class="pricing-features">
+                            <li>5 Destinations</li>
+                            <li>Flight & Hotel Booking</li>
+                            <li>Tour Packages</li>
+                            <li>24/7 Priority Support</li>
+                        </ul>
+                        <button class="pricing-button">Choose Plan</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3 class="pricing-title">Premium</h3>
+                        <p class="pricing-price">$899</p>
+                        <ul class="pricing-features">
+                            <li>10 Destinations</li>
+                            <li>All Inclusive Packages</li>
+                            <li>Private Tours</li>
+                            <li>Dedicated Concierge</li>
+                        </ul>
+                        <button class="pricing-button">Choose Plan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column footer-brand">
+                <a href="#" class="logo footer-logo">Travelscape</a>
+                <p class="footer-tagline">Crafting your next unforgettable journey.</p>
+                <div class="social-icons">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">TW</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column footer-newsletter">
+                <h4 class="footer-heading">Join Our Newsletter</h4>
+                <p>Receive the latest travel deals and inspiration.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Travelscape. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,689 @@
+:root {
+  /* Colors */
+  --primary-color: #dee2e6;
+  --secondary-color: #ced4da;
+  --accent-color: #1d3557;
+  --highlight-color: #457b9d;
+  --text-color: #1d3557;
+  --text-muted-color: #6c757d;
+
+  /* Typography */
+  --font-primary: "Roboto", sans-serif;
+  --font-display: "Teko", sans-serif;
+  --h1-size: clamp(3rem, 10vw, 6rem);
+  --h2-size: clamp(2.5rem, 8vw, 4rem);
+  --h3-size: clamp(1.2rem, 4vw, 1.8rem);
+  --h4-size: 1.25rem;
+  --text-size: 0.9rem;
+  --small-text-size: 0.875rem;
+
+  /* Sizing & Spacing */
+  --header-height: 5rem;
+  --container-width: 90%;
+  --card-height: 20rem; /* Further reduced card height */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  font-family: var(--font-primary);
+  font-size: 16px; /* Base for rem units */
+  scroll-behavior: smooth;
+}
+
+.main-header {
+  width: 100%;
+  height: var(--header-height);
+  background-color: rgba(49, 135, 240, 0.541);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* border-bottom: 1px solid #ced4da; */
+}
+
+.header-container {
+  width: var(--container-width);
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-toggle-checkbox {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none; /* Hidden by default, shown on mobile */
+  width: 30px;
+  height: 22px;
+  position: relative;
+  cursor: pointer;
+  z-index: 1001; /* Ensure it's above the nav panel */
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  content: "";
+  display: block;
+  background-color: var(--text-color);
+  height: 3px;
+  width: 100%;
+  border-radius: 2px;
+  position: absolute;
+  transition: transform 0.3s ease, top 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle-label span {
+  top: 10px;
+}
+
+.nav-toggle-label span::before {
+  top: -8px;
+}
+
+.nav-toggle-label span::after {
+  top: 8px;
+}
+
+.main-nav {
+  height: 100%;
+}
+
+.nav-links {
+  height: 100%;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #0703ff;
+  font-weight: 700;
+  font-size: var(--text-size);
+  position: relative;
+  transition: color 0.1s ease-in-out;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--highlight-color);
+  transition: width 0.1s ease-in-out;
+}
+
+.nav-links a:hover {
+  color: var(--highlight-color);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-button {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: var(--text-size);
+  cursor: pointer;
+  transition: transform 0.1s ease-in-out, background-color 0.1s ease-in-out;
+}
+
+.nav-button:hover {
+  background-color: var(--highlight-color);
+  transform: scale(1.05);
+}
+
+.main-content {
+  width: 100%;
+  height: auto;
+}
+
+.hero {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+      rgba(222, 226, 230, 0.2),
+      rgba(222, 226, 230, 0.5)
+    ),
+    url("https://www.wallpaperbetter.com/wallpaper/546/980/857/beautiful-city-lights-at-night-1080P-wallpaper.jpg")
+      no-repeat center center/cover;
+  padding-top: var(--header-height);
+}
+
+.hero-content {
+  width: var(--container-width);
+  height: auto;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--h1-size);
+  color: var(--text-color);
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: #fff;
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  font-weight: 700;
+}
+
+.cta-button {
+  background-color: var(--accent-color);
+  color: #fff;
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: transform 0.1s ease-in-out, background-color 0.1s ease-in-out;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(29, 53, 87, 0.2);
+}
+
+.cta-button:hover {
+  background-color: var(--highlight-color);
+  transform: scale(1.05);
+}
+
+.destinations-section {
+  width: 100%;
+  height: auto;
+  padding: 6rem 0;
+  background-color: var(--primary-color);
+}
+
+.destinations-container {
+  width: var(--container-width);
+  height: auto;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--h2-size);
+  color: var(--text-color);
+  padding-bottom: 3rem;
+}
+
+.destinations-grid {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.card {
+  width: calc(25% - 1.5rem);
+  height: var(--card-height);
+  background-size: cover;
+  background-position: center;
+  padding-bottom: 1rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.2s ease-out;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, transparent 70%);
+  opacity: 0.8;
+  transition: opacity 0.2s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-content {
+  width: 100%;
+  height: auto;
+  padding: 1rem;
+  color: #fff;
+  transform: translateY(45%);
+  transition: transform 0.2s ease-out;
+}
+
+.card:hover .card-content {
+  transform: translateY(0);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.card-description {
+  font-size: var(--text-size);
+  color: #e0e1dd;
+  padding-bottom: 1rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.card-button {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+}
+
+.card-button:hover {
+  background-color: #fff;
+  color: var(--text-color);
+}
+
+/* Background Images */
+.paris {
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLakFfK0oMeWqWWAPE7V-HLBCRdK0emNx_1Q&s");
+}
+.tokyo {
+  background-image: url("https://i0.wp.com/www.touristjapan.com/wp-content/uploads/2025/02/map-of-tokyo-japan-shinjuku-scaled.jpg?fit=2560%2C1707&ssl=1");
+}
+.santorini {
+  background-image: url("https://e498h76z5mp.exactdn.com/wp-content/uploads/2018/07/Santorini.jpg?lossy=1&quality=65&ssl=1");
+}
+.bali {
+  background-image: url("https://imageio.forbes.com/specials-images/imageserve/675172642/pura-ulun-danu-bratan-temple-in-Bali-/960x0.jpg?format=jpg&width=960");
+}
+.kyoto {
+  background-image: url("https://photos.smugmug.com/Kyoto/Honeymoon-in-Kyoto/i-LdmsJPZ/0/26b66d84/L/shutterstock_626644001-L.jpg");
+}
+.rome {
+  background-image: url("https://www.citalia.com/-/media/Bynder/Citalia-destinations/Italy/Cities/Rome/Rome-2023-Colosseum-Shutterstock-2120859782-Hybris.jpg?rev=8aa72fc2fea643baa7b321f3553089de&hash=68AC73ADC78AC739550A14E8D10C0BDE");
+}
+.cairo {
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Cairo_From_Tower_%28cropped%29.jpg/330px-Cairo_From_Tower_%28cropped%29.jpg");
+}
+.rio {
+  background-image: url("https://images.squarespace-cdn.com/content/v1/6127310e067bcd08b5dc4a2b/1668889307112-ZSW92C8CHH1LBF7BKRJZ/20140329_111232-2.jpg?format=1000w");
+}
+.machu-picchu {
+  background-image: url("https://cdn.getyourguide.com/img/location/5c95efd639f6c.jpeg/99.jpg");
+}
+.new-york {
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/330px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg");
+}
+.sydney {
+  background-image: url("https://www.planetware.com/photos-large/AUS/australia-sydney-opera-house.jpg");
+}
+.dubai {
+  background-image: url("https://res.cloudinary.com/dtljonz0f/image/upload/c_auto,ar_4:3,w_3840,g_auto/f_auto/q_auto/v1/shutterstock_2414539851_ss_non-editorial_dcx0bm?_a=BAVAZGE70");
+}
+
+.pricing-section {
+  width: 100%;
+  height: auto;
+  padding: 6rem 0;
+  background-color: var(--secondary-color);
+}
+
+.pricing-container {
+  width: var(--container-width);
+  height: auto;
+  margin: 0 auto;
+}
+
+.pricing-grid {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.pricing-card {
+  width: calc(33.333% - 2.5rem);
+  height: auto;
+  background-color: var(--primary-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.pricing-card.featured {
+  transform: scale(1.05);
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.pricing-card.featured .pricing-title,
+.pricing-card.featured .pricing-price,
+.pricing-card.featured .pricing-features li {
+  color: #fff;
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+}
+
+.pricing-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  padding-bottom: 1rem;
+}
+
+.pricing-price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  padding-bottom: 1.5rem;
+}
+
+.pricing-features {
+  list-style: none;
+  padding-bottom: 2.5rem;
+}
+
+.pricing-features li {
+  padding: 0.5rem 0;
+  color: var(--text-muted-color);
+}
+
+.pricing-button {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 1rem 3rem;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.1s ease-in-out;
+}
+
+.pricing-card.featured .pricing-button {
+  background-color: #fff;
+  color: var(--accent-color);
+}
+
+.pricing-button:hover {
+  background-color: var(--highlight-color);
+}
+
+.main-footer {
+  width: 100%;
+  height: auto;
+  background-color: var(--secondary-color);
+  padding: 3rem 0 0 0;
+}
+
+.footer-container {
+  width: var(--container-width);
+  height: auto;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.footer-column {
+  width: calc(25% - 2rem);
+  height: auto;
+}
+
+.footer-brand {
+  width: 100%;
+}
+
+.footer-logo {
+  color: var(--accent-color);
+}
+
+.footer-tagline {
+  color: var(--text-muted-color);
+  font-size: var(--text-size);
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.social-icons a {
+  color: var(--text-muted-color);
+  text-decoration: none;
+  font-size: 1.5rem;
+  transition: color 0.1s ease-in-out;
+}
+
+.social-icons a:hover {
+  color: var(--accent-color);
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: var(--h4-size);
+  color: var(--text-color);
+  padding-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  padding-bottom: 0.5rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--text-muted-color);
+  transition: color 0.1s ease-in-out;
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+}
+
+.footer-newsletter p {
+  color: var(--text-muted-color);
+  padding-bottom: 1rem;
+}
+
+.newsletter-form {
+  display: flex;
+}
+
+.newsletter-form input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ced4da;
+  background-color: #fff;
+  color: var(--text-color);
+  border-radius: 5px 0 0 5px;
+}
+
+.newsletter-form button {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0 1.5rem;
+  cursor: pointer;
+  border-radius: 0 5px 5px 0;
+  font-weight: 700;
+}
+
+.footer-bottom {
+  width: 100%;
+  height: auto;
+  background-color: var(--primary-color);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: var(--small-text-size);
+  color: var(--text-muted-color);
+  border-top: 1px solid #dee2e6;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .card {
+    width: calc(33.333% - 1rem);
+  }
+  .pricing-card {
+    width: calc(50% - 1rem);
+  }
+  .footer-column {
+    width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle-label {
+    display: block;
+    position: fixed; /* Keep it in place */
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--primary-color);
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .nav-links {
+    flex-direction: column;
+    height: auto;
+    gap: 4rem;
+  }
+  .nav-links a {
+    font-size: 1.5rem;
+  }
+  .nav-button {
+    display: none; /* Hide book now button on mobile nav to simplify */
+  }
+  .nav-toggle-checkbox:checked ~ .main-nav {
+    transform: translateX(0);
+  }
+  .nav-toggle-checkbox:checked + .nav-toggle-label span {
+    background-color: transparent; /* Hide middle bar */
+  }
+  .nav-toggle-checkbox:checked + .nav-toggle-label span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .nav-toggle-checkbox:checked + .nav-toggle-label span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+  .destinations-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 100%;
+    height: 25rem;
+  }
+  .card-content {
+    transform: translateY(0);
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.7) 20%,
+      transparent 100%
+    );
+    justify-content: flex-end;
+  }
+  .card:active {
+    transform: scale(0.98);
+  }
+  .pricing-card {
+    width: 100%;
+  }
+  .pricing-card.featured {
+    transform: scale(1);
+  }
+  .footer-column {
+    width: 100%;
+    text-align: center;
+  }
+  .social-icons,
+  .newsletter-form {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 100%;
+  }
+}
